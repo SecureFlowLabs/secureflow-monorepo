@@ -1,0 +1,23 @@
+[package]
+name = "security-vault"
+version = "0.1.0"
+edition = "2021"
+authors = ["SecureFlow-AI Team"]
+description = "Soroban smart contract for secure transaction vault using Protocol 26 standards"
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+soroban-sdk = "21.0.0"
+soroban-token-sdk = "21.0.0"
+
+# Protocol 26 and CAP-0077 features
+soroban-auth = "21.0.0"
+
+[dev-dependencies]
+soroban-sdk = { version = "21.0.0", features = ["testutils"] }
+
+[features]
+default = ["std"]
+std = ["soroban-sdk/std", "soroban-token-sdk/std"]
